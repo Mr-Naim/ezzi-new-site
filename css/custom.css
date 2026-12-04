@@ -56,12 +56,12 @@ body {
    Font switched from the template's decorative "Abril Fatface" to Poppins
    Bold — the simple, chunky sans used on the brand logo lockup — per the
    approved reference. */
-.portfolio-wrap .text .desc .top h2,
-.portfolio-wrap .text .desc .top h2 a,
-.portfolio-wrap-2 .text .desc .top h2,
-.portfolio-wrap-2 .text .desc .top h2 a,
-.ftco-about .text h2,
-.ftco-about .text h2 span,
+.portfolio-wrap .text .desc .top :is(h1, h2),
+.portfolio-wrap .text .desc .top :is(h1, h2) a,
+.portfolio-wrap-2 .text .desc .top :is(h1, h2),
+.portfolio-wrap-2 .text .desc .top :is(h1, h2) a,
+.ftco-about .text :is(h1, h2),
+.ftco-about .text :is(h1, h2) span,
 .single h1 {
 	background: linear-gradient(90deg, #ab8b57 0%, #dfc083 14%, #dfc083 86%, #ab8b57 100%);
 	-webkit-background-clip: text;
@@ -78,9 +78,9 @@ body {
    40px desktop size wraps "Share The World Of Fragrance With Us" onto four
    cramped lines instead of two. Step it down for that in-between range. */
 @media (min-width: 768px) and (max-width: 1300px) {
-	.portfolio-wrap .text .desc .top h2,
-	.portfolio-wrap-2 .text .desc .top h2,
-	.ftco-about .text h2 {
+	.portfolio-wrap .text .desc .top :is(h1, h2),
+	.portfolio-wrap-2 .text .desc .top :is(h1, h2),
+	.ftco-about .text :is(h1, h2) {
 		font-size: 26px;
 	}
 }
@@ -144,21 +144,26 @@ body {
 	height: auto;
 	display: block;
 }
-/* A soft band of light behind the logo, running the sidebar's full width,
+/* A soft band of light gold (the brand gold, lightened) behind the logo, running the sidebar's full width,
    so the logo's dark horses stand out against the dark green. It extends
    past the heading by the sidebar's 30px side padding on each side (in px:
-   `em` here would use the heading's 60px font size and overshoot). */
+   `em` here would use the heading's 60px font size and overshoot). The
+   band fades in and out on a sine curve so its top and bottom edges
+   melt into the background instead of showing as a line. */
 #colorlib-aside #colorlib-logo {
 	position: relative;
+	/* The logo wrapper was an <h1> (each page's own title is the h1 now);
+	   keep the one thing it took from the theme's heading styles. */
+	color: #fff;
 }
 #colorlib-aside #colorlib-logo::before {
 	content: '';
 	position: absolute;
-	top: -34px;
-	bottom: -34px;
+	top: -56px;
+	bottom: -56px;
 	left: -30px;
 	right: -30px;
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.09) 25%, rgba(255, 255, 255, 0.17) 50%, rgba(255, 255, 255, 0.09) 75%, rgba(255, 255, 255, 0) 100%);
+	background: linear-gradient(180deg, rgba(255, 224, 140, 0.000) 0%, rgba(255, 224, 140, 0.004) 5%, rgba(255, 224, 140, 0.017) 10%, rgba(255, 224, 140, 0.037) 15%, rgba(255, 224, 140, 0.062) 20%, rgba(255, 224, 140, 0.090) 25%, rgba(255, 224, 140, 0.118) 30%, rgba(255, 224, 140, 0.143) 35%, rgba(255, 224, 140, 0.163) 40%, rgba(255, 224, 140, 0.176) 45%, rgba(255, 224, 140, 0.180) 50%, rgba(255, 224, 140, 0.176) 55%, rgba(255, 224, 140, 0.163) 60%, rgba(255, 224, 140, 0.143) 65%, rgba(255, 224, 140, 0.118) 70%, rgba(255, 224, 140, 0.090) 75%, rgba(255, 224, 140, 0.062) 80%, rgba(255, 224, 140, 0.037) 85%, rgba(255, 224, 140, 0.017) 90%, rgba(255, 224, 140, 0.004) 95%, rgba(255, 224, 140, 0.000) 100%);
 	pointer-events: none;
 }
 
@@ -402,13 +407,13 @@ body {
 	font-weight: 600;
 	margin-bottom: 8px;
 }
-.ezzi-section-heading h2 {
+.ezzi-section-heading :is(h1, h2) {
 	font-family: "Poppins", Arial, sans-serif;
 	font-weight: 600;
 	color: #fff;
 	font-size: 34px;
 }
-.ezzi-section-heading h2 span {
+.ezzi-section-heading :is(h1, h2) span {
 	color: #dfc083;
 }
 
@@ -762,8 +767,8 @@ body {
 	   Fatface at the same size, so the stock 9vw (style.css) was pushing
 	   "Share The World Of" past the viewport edge. Dial it back to keep
 	   the heading inside the frame on phones. */
-	#colorlib-main .portfolio-wrap .text .desc .top h2,
-	#colorlib-main .portfolio-wrap-2 .text .desc .top h2 {
+	#colorlib-main .portfolio-wrap .text .desc .top :is(h1, h2),
+	#colorlib-main .portfolio-wrap-2 .text .desc .top :is(h1, h2) {
 		font-size: 7.4vw;
 	}
 	#colorlib-main .portfolio-wrap .row.no-gutters {
@@ -1782,7 +1787,7 @@ body.ezzi-lightbox-open .ezzi-whatsapp { display: none; }
 .ezzi-page-intro-heading {
 	margin-bottom: 20px;
 }
-.ezzi-page-intro-heading h2 {
+.ezzi-page-intro-heading :is(h1, h2) {
 	font-size: clamp(32px, 4vw, 46px);
 	line-height: 1.2;
 }
@@ -1878,4 +1883,10 @@ body.ezzi-lightbox-open .ezzi-whatsapp { display: none; }
 		/* deep green tint */
 		linear-gradient(rgba(3, 20, 12, 0.12), rgba(3, 20, 12, 0.12));
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Contact page: "Get in touch" is the page's h1 but keeps the size it had
+   as an h3. */
+.contact-wrap h1.heading {
+	font-size: 1.75rem;
 }

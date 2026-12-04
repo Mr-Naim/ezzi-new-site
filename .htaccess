@@ -6,19 +6,31 @@
 # handling of "/".
 <IfModule mod_rewrite.c>
 	RewriteEngine On
+
+	# One address for the whole site: http:// and www. are sent to
+	# https://ezziph.com with a permanent redirect, so search engines see a
+	# single copy of every page. Only the main domain is matched — the shop
+	# and other subdomains are left alone — and /.well-known/ is skipped so
+	# cPanel's SSL certificate renewals keep working over plain http.
+	RewriteCond %{HTTP_HOST} ^(www\.)?ezziph\.com$ [NC]
+	RewriteCond %{HTTPS} off [OR]
+	RewriteCond %{HTTP_HOST} ^www\. [NC]
+	RewriteCond %{REQUEST_URI} !^/\.well-known/
+	RewriteRule ^ https://ezziph.com%{REQUEST_URI} [R=301,L]
+
 	RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-	RewriteRule ^index\.html$ /? [R=301,L]
+	RewriteRule ^index\.html$ https://ezziph.com/ [R=301,L]
 
 	# The contact form posts to /api/contact (the address it will use on
 	# Cloudflare); on cPanel, mail.php answers it with the same JSON.
 	RewriteRule ^api/contact$ /mail.php [L]
 </IfModule>
 
-# Branded "page not found" page — for the main site only, so the shop and
-# other subdomains under this folder keep their own error handling.
-<If "%{HTTP_HOST} =~ /^(www\.)?ezziph\.com$/i">
-	ErrorDocument 404 /404.html
-</If>
+# Branded "page not found" page. (This server ignored it inside an <If>
+# block, so it is set plainly.) It doesn't reach the shop: the shop answers
+# every missing address with its own page, and on other subdomains
+# /404.html doesn't exist, so they keep the server's default page.
+ErrorDocument 404 /404.html
 
 # EZZI Perfumery House — cache control.
 #
