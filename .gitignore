@@ -9,3 +9,7 @@ images/Website content/
 # OS/editor cruft
 .DS_Store
 Thumbs.db
+
+# Raw originals dropped in for processing; the optimised WebP versions are
+# in images/products/.
+images/New images/

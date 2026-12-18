@@ -1235,6 +1235,13 @@ body {
 	border-radius: 10px;
 	background: rgba(255, 255, 255, 0.05);
 }
+/* Product posters (ProductShowcase.astro): 4:5 tiles, column count per grid. */
+.ezzi-gallery--portrait .ezzi-gallery-item {
+	aspect-ratio: 4 / 5;
+}
+@media (min-width: 992px) {
+	.ezzi-gallery--portrait { grid-template-columns: repeat(var(--ezzi-cols, 4), 1fr); }
+}
 .ezzi-gallery-item img {
 	display: block;
 	width: 100%;
