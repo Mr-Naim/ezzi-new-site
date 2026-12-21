@@ -1,15 +1,15 @@
 /* EZZI Perfumery House — overrides on top of the Mostudio template.
    Kept separate from style.css so the template's own file is untouched. */
 
-/* Brand background — a deep, near-black green (#0c1710, the colour behind
-   the "48 Years of Excellence" badge) that lets the gold accents carry the
-   page, with only a faint green light at the top. */
+/* Brand background — the client's green (#29774f, taken from the
+   "Crafting Sensory Excellence" banner), shaded the same way as that
+   banner: a little darker toward the left edge and along the bottom. */
 body {
-	background-color: #0c1710 !important;
+	background-color: #29774f !important;
 	background-image:
-		radial-gradient(ellipse 80% 50% at 62% -5%, rgba(46, 112, 78, 0.2), transparent 60%),
-		radial-gradient(ellipse 60% 40% at 8% 100%, rgba(31, 90, 62, 0.12), transparent 60%),
-		linear-gradient(165deg, #112219 0%, #0c1710 45%, #080f0b 100%) !important;
+		radial-gradient(ellipse 70% 60% at 0% 50%, rgba(22, 64, 44, 0.45), transparent 70%),
+		linear-gradient(180deg, rgba(41, 119, 79, 0) 55%, rgba(31, 96, 62, 0.45) 100%),
+		linear-gradient(165deg, #2b7b52 0%, #29774f 50%, #256c48 100%) !important;
 	background-attachment: fixed;
 }
 /* Sidebar: on desktop it has no background of its own, so the page's
@@ -23,8 +23,8 @@ body {
    needs a solid background — the same gradient as the page. */
 @media (max-width: 991.98px) {
 	#colorlib-aside {
-		background-color: #0c1710 !important;
-		background-image: linear-gradient(165deg, #112219 0%, #0c1710 45%, #080f0b 100%) !important;
+		background-color: #29774f !important;
+		background-image: linear-gradient(165deg, #2b7b52 0%, #29774f 50%, #22633f 100%) !important;
 	}
 }
 /* Thick gold border strip along the sidebar's right edge. Drawn directly
@@ -42,8 +42,12 @@ body {
 	background: linear-gradient(180deg, rgba(243, 198, 35, 0) 0%, #f3c623 20%, #fdf1c4 50%, #f3c623 80%, rgba(243, 198, 35, 0) 100%);
 	z-index: 2;
 }
+/* The template's 20%-white sidebar copyright is unreadable on the green. */
+#colorlib-aside .colorlib-footer {
+	color: rgba(255, 255, 255, 0.75);
+}
 #ftco-loader.fullscreen {
-	background-color: #0c1710 !important;
+	background-color: #29774f !important;
 }
 
 /* Golden gradient display text — a muted antique-gold tone. Kept to a
@@ -91,7 +95,7 @@ body {
    panel; `contain` on a solid dark backdrop shows the whole seal instead. */
 .ftco-about .img {
 	background-size: 55%;
-	background-color: #0c1710;
+	background-color: #1f5c3d;
 }
 
 /* Body copy left at the template's default #666 grey (a light-theme
@@ -114,6 +118,17 @@ body {
 .ftco-about .text .subheading {
 	color: #dfc083 !important;
 	text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* "Sourced From Our Global Partners" label above the partner logos on
+   the category pages: it had no colour of its own and fell back to the
+   template's dark body text, invisible on the green. */
+#colorlib-main span.subheading.d-block {
+	text-transform: uppercase;
+	font-size: 13px;
+	letter-spacing: 3px;
+	font-weight: 600;
+	color: rgba(255, 255, 255, 0.8);
 }
 
 /* Brand-name subheading sitting directly under a section title
@@ -298,7 +313,7 @@ body {
 	text-transform: uppercase;
 	letter-spacing: 2px;
 	font-weight: 700;
-	color: rgba(255, 255, 255, 0.65);
+	color: rgba(255, 255, 255, 0.85);
 }
 
 /* Full partner profile block on partners.html. */
@@ -403,7 +418,7 @@ body {
 	text-transform: uppercase;
 	font-size: 13px;
 	letter-spacing: 3px;
-	color: rgba(255, 255, 255, 0.5);
+	color: rgba(255, 255, 255, 0.8);
 	font-weight: 600;
 	margin-bottom: 8px;
 }
@@ -788,7 +803,7 @@ body {
 		content: '';
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(180deg, rgba(6, 12, 8, 0.05) 0%, rgba(6, 12, 8, 0.2) 25%, rgba(6, 12, 8, 0.6) 42%, rgba(6, 12, 8, 0.85) 58%, rgba(6, 12, 8, 0.95) 75%, rgba(6, 12, 8, 0.97) 100%);
+		background: linear-gradient(180deg, rgba(14, 48, 32, 0.05) 0%, rgba(14, 48, 32, 0.2) 25%, rgba(14, 48, 32, 0.6) 42%, rgba(14, 48, 32, 0.85) 58%, rgba(14, 48, 32, 0.95) 75%, rgba(14, 48, 32, 0.97) 100%);
 		pointer-events: none;
 	}
 	#colorlib-main .portfolio-wrap .icon {
@@ -799,7 +814,7 @@ body {
 		margin: 0;
 		opacity: 1 !important;
 		z-index: 3;
-		background: rgba(15, 26, 18, 0.45);
+		background: rgba(14, 48, 32, 0.45);
 		-webkit-backdrop-filter: blur(2px);
 		backdrop-filter: blur(2px);
 	}
@@ -1022,10 +1037,10 @@ body {
 	min-height: 20px;
 }
 .ezzi-form-status--success {
-	color: #4caf50;
+	color: #c8f7d4;
 }
 .ezzi-form-status--error {
-	color: #ff6b6b;
+	color: #ffd0d0;
 }
 
 /* Group headings ("EPH Office", "EFF Office", "Corporate Office") splitting
@@ -1150,7 +1165,7 @@ body {
 	position: relative;
 	overflow: hidden;
 	min-height: 480px;
-	background: #0c1710;
+	background: #1f5c3d;
 }
 .ezzi-video-hero-media {
 	position: absolute;
@@ -1168,8 +1183,8 @@ body {
 	z-index: 1;
 	pointer-events: none;
 	background:
-		linear-gradient(270deg, rgba(6, 14, 9, 0.88) 0%, rgba(6, 14, 9, 0.72) 30%, rgba(6, 14, 9, 0.28) 60%, rgba(6, 14, 9, 0.05) 100%),
-		linear-gradient(0deg, rgba(6, 14, 9, 0.5) 0%, rgba(6, 14, 9, 0) 28%);
+		linear-gradient(270deg, rgba(14, 48, 32, 0.88) 0%, rgba(14, 48, 32, 0.72) 30%, rgba(14, 48, 32, 0.28) 60%, rgba(14, 48, 32, 0.05) 100%),
+		linear-gradient(0deg, rgba(14, 48, 32, 0.5) 0%, rgba(14, 48, 32, 0) 28%);
 }
 #colorlib-main .ezzi-video-hero .ezzi-video-hero-copy {
 	position: relative;
@@ -1178,7 +1193,7 @@ body {
 @media (max-width: 767.98px) {
 	/* Phones: the text sits at the bottom, so shade from the bottom up. */
 	.ezzi-video-hero-shade {
-		background: linear-gradient(180deg, rgba(6, 14, 9, 0.15) 0%, rgba(6, 14, 9, 0.35) 35%, rgba(6, 14, 9, 0.85) 62%, rgba(6, 14, 9, 0.95) 100%);
+		background: linear-gradient(180deg, rgba(14, 48, 32, 0.15) 0%, rgba(14, 48, 32, 0.35) 35%, rgba(14, 48, 32, 0.85) 62%, rgba(14, 48, 32, 0.95) 100%);
 	}
 }
 
@@ -1206,7 +1221,7 @@ body {
 	text-transform: uppercase;
 	font-size: 12px;
 	letter-spacing: 3px;
-	color: rgba(255, 255, 255, 0.5);
+	color: rgba(255, 255, 255, 0.8);
 	font-weight: 600;
 }
 .ezzi-album-head h2 {
@@ -1268,7 +1283,7 @@ body {
 	width: 34px;
 	height: 34px;
 	border-radius: 50%;
-	background: rgba(6, 14, 9, 0.6);
+	background: rgba(14, 48, 32, 0.6);
 	color: #f3c623;
 	font-size: 16px;
 	opacity: 0;
@@ -1333,7 +1348,7 @@ body.ezzi-lightbox-open .ezzi-whatsapp { display: none; }
 	fill: currentColor;
 }
 .ezzi-film-btn-time {
-	color: rgba(255, 255, 255, 0.6);
+	color: rgba(255, 255, 255, 0.85);
 	font-weight: 500;
 	letter-spacing: 1px;
 }
@@ -1376,7 +1391,7 @@ body.ezzi-lightbox-open .ezzi-whatsapp { display: none; }
 		transition: background-color 0.3s ease, box-shadow 0.3s ease;
 	}
 	.ezzi-mobile-topbar.is-solid {
-		background-color: rgba(13, 43, 29, 0.92);
+		background-color: rgba(31, 92, 61, 0.94);
 		-webkit-backdrop-filter: blur(10px);
 		backdrop-filter: blur(10px);
 		box-shadow: 0 1px 0 rgba(223, 192, 131, 0.18);
@@ -1451,7 +1466,7 @@ body.ezzi-lightbox-open .ezzi-whatsapp { display: none; }
 	padding: 18px 0;
 	border-top: 1px solid rgba(223, 192, 131, 0.22);
 	border-bottom: 1px solid rgba(223, 192, 131, 0.22);
-	background: rgba(6, 14, 9, 0.35);
+	background: rgba(14, 48, 32, 0.35);
 	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
@@ -1873,7 +1888,7 @@ body.ezzi-lightbox-open .ezzi-whatsapp { display: none; }
 
 /* ------------------------------------------------------------------
    Page glass: a fixed pane over the page background with a faint light
-   from above, a diagonal glint and a deep green tint, so content sits on
+   from above and a diagonal glint, so content sits on
    "glass". (No backdrop blur: there is nothing moving behind it to blur,
    and a full-screen blur is costly on phones.)
    ------------------------------------------------------------------ */
@@ -1886,9 +1901,7 @@ body.ezzi-lightbox-open .ezzi-whatsapp { display: none; }
 		/* diagonal glint */
 		linear-gradient(115deg, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 52%),
 		/* light falling on the glass from above */
-		radial-gradient(120% 70% at 50% -12%, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 60%),
-		/* deep green tint */
-		linear-gradient(rgba(3, 20, 12, 0.12), rgba(3, 20, 12, 0.12));
+		radial-gradient(120% 70% at 50% -12%, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 60%);
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 

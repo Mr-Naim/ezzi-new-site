@@ -31,8 +31,8 @@ header('Content-Type: text/html; charset=utf-8');
 			padding: 32px 16px;
 			font-family: "Poppins", Arial, sans-serif;
 			color: #f4efe3;
-			background-color: #0d2b1d;
-			background-image: linear-gradient(165deg, #16412c 0%, #0d2b1d 45%, #081712 100%);
+			background-color: #29774f;
+			background-image: linear-gradient(165deg, #2b7b52 0%, #29774f 50%, #22633f 100%);
 		}
 		.wrap {
 			width: 100%;
